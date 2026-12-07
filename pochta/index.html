@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Настройка рабочей почты</title>
+<meta name="claude:search" content="Пошаговая памятка, как подключить рабочую почту на компьютере и телефоне: Thunderbird, классический Outlook, Почта на iPhone, Thunderbird на Android. Наверху два конверта с настройками входящей и исходящей почты, порт крупно на марке; ниже шаги с нарисованными окнами настройки, где подсвечено, что вписать, и раздел «Если не получается». Похоже на инструкцию из коробки или quick start guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: спокойная памятка для людей без опыта, крупно и по шагам
+   IDEA конверт «авиа» с маркой: у почты две дороги — получать и отправлять
+   PICTURE два конверта-карточки с настройками, порт крупно на марке; в шагах — нарисованные окна с подсветкой
+   COLOUR почтовый синий фон первого экрана, белые конверты, красно-синяя полоса «авиа», жёлтая подсветка полей
+   TYPE Onest 800 заголовки + Onest текст
+   LAYOUT заголовок и поле адреса сверху, конверты в две колонки; шаги: номер, текст, окно справа; на телефоне всё в столбик */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1222);--ink:light-dark(#151a2e,#eceff8);--mut:light-dark(#4d5573,#a9b0cb);--blue:light-dark(#1d3bb8,#17256e);--blue2:light-dark(#2f50d8,#5b78f2);--red:light-dark(#d9322a,#ff6257);--soft:light-dark(#eff2fc,#161c35);--line:light-dark(#d3d9ee,#2c3463);--card:light-dark(#ffffff,#121833);--hl:light-dark(#fff1b0,#4b3f0a);--hlb:light-dark(#e0b400,#c9a227);--ok:light-dark(#127a3e,#5fd08f);--frame:light-dark(#1b1f2e,#3a4270)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue2)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:#fff}
+.hero a{color:#fff}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.lead{font-size:18px;max-width:62ch;margin:0 0 22px;color:#e3e8ff}
+.addr label{display:block;font-weight:700;margin-bottom:6px}
+.addr input{font:inherit;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid #fff;background:#fff;color:#151a2e;width:min(100%,440px)}
+.addr small{display:block;color:#cfd7ff;margin-top:6px;font-size:14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.env{position:relative;background:var(--card);color:var(--ink);border-radius:6px;padding:30px 24px 24px}
+.env::before{content:"";position:absolute;inset:0;border-radius:6px;padding:9px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 24px,var(--blue2) 24px 38px,#fff 38px 48px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.env h2{font-size:24px;line-height:1.2;margin:0 0 2px;padding-right:112px}
+.env .dir{color:var(--mut);margin:0 0 18px;padding-right:112px}
+.stamp{position:absolute;top:26px;right:26px;width:90px;padding:10px 6px 8px;background:var(--blue2);color:#fff;text-align:center;outline:3px dotted var(--card);outline-offset:-7px;transform:rotate(4deg)}
+.stamp b{display:block;font-size:32px;line-height:1;font-weight:800}
+.stamp span{font-size:13px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;align-items:center}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cp{font:inherit;font-size:14px;font-weight:500;margin-left:8px;padding:6px 12px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.both{margin:22px 0 0;color:#e3e8ff;max-width:70ch}
+h2.sec{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
+.dev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dev button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dev button:hover{border-color:var(--blue2)}
+.dev button[aria-selected=true]{border-color:var(--blue2);background:var(--soft);box-shadow:inset 0 -5px 0 var(--blue2)}
+.dev svg{width:42px;height:42px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.dev b{font-size:17px;line-height:1.25}
+.dev span{color:var(--mut);font-size:14px}
+.intro{margin:24px 0 0;padding:14px 18px;background:var(--soft);border-radius:10px;max-width:84ch}
+.steps{list-style:none;margin:14px 0 0;padding:0}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,360px);gap:14px 24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.step.nom .tx{grid-column:2/4}
+.num{width:44px;height:44px;border-radius:50%;background:var(--blue2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.step h3{margin:6px 0 8px;font-size:21px;line-height:1.25}
+.step p{margin:0 0 8px;max-width:62ch}
+.fade{animation:fd .25s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+.mk{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;font-size:14px;box-shadow:0 8px 22px rgba(20,30,80,.10)}
+.mk.ph{border-radius:30px;border:9px solid var(--frame);max-width:300px;margin-inline:auto;width:100%}
+.mk .bar{padding:9px 12px;background:var(--soft);font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.mk .bar i{font-style:normal;color:var(--mut);letter-spacing:4px}
+.mk.ph .bar{justify-content:center;padding-top:14px}
+.mk .bd{padding:12px;display:grid;gap:8px}
+.fld{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px;align-items:center}
+.fld span{color:var(--mut);font-size:13px;line-height:1.3}
+.fld b{font-weight:500;padding:5px 8px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+.hl{background:var(--hl)!important;border-color:var(--hlb)!important;font-weight:700!important}
+.chk{display:flex;gap:8px;align-items:center}
+.chk i{width:17px;height:17px;border:1.5px solid var(--mut);border-radius:4px;flex:none}
+.chk.on i{background:var(--blue2);border-color:var(--blue2);box-shadow:inset 0 0 0 3px var(--card)}
+.chk em{font-style:normal;color:var(--red);font-weight:700;font-size:13px}
+.opt{padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.sub{font-weight:700;font-size:13px;margin-top:4px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:center}
+.seg div{padding:6px}
+.okl{color:var(--ok);font-weight:700}
+.mb{justify-self:end;background:var(--blue2);color:#fff;padding:7px 14px;border-radius:6px;font-weight:700}
+.mb.hl{color:#151a2e!important;outline:3px solid var(--hlb);outline-offset:2px}
+.trouble{background:var(--soft)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.q h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.q p{margin:0}
+.know{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.know h3{margin:0 0 6px;font-size:19px}
+.know p{margin:0;color:var(--mut)}
+.foot{color:var(--mut);font-size:14px;margin:28px 0 0}
+.nw{white-space:nowrap}
+@media(max-width:820px){.dev{grid-template-columns:repeat(2,minmax(0,1fr))}.know{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.envs,.faq{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:44px minmax(0,1fr)}.step .m{grid-column:1/-1}.step.nom .tx{grid-column:2}}
+@media(max-width:420px){.env h2,.env .dir{padding-right:96px}.stamp{width:78px;right:20px}.stamp b{font-size:26px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <h1>Как подключить рабочую почту</h1>
+    <p class="lead">Займёт минут десять. Выберите ниже своё устройство и повторяйте шаги по картинкам. Жёлтым подсвечено то, что нужно вписать.</p>
+    <div class="addr">
+      <label for="mail">Ваш рабочий адрес</label>
+      <input id="mail" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="ivanova@vpkenergo.com">
+      <small>Впишите — и он появится во всех подсказках ниже.</small>
+    </div>
+
+    <div class="envs">
+      <section class="env">
+        <div class="stamp"><b>993</b><span>порт</span></div>
+        <h2>Входящая почта</h2>
+        <p class="dir">Получать письма: сервер → вам</p>
+        <dl class="kv">
+          <dt>Тип</dt><dd>IMAP</dd>
+          <dt>Сервер</dt><dd><span class="nw">smail.vpkenergo.com</span><button class="cp" type="button" data-c="smail.vpkenergo.com">Копировать</button></dd>
+          <dt>Порт</dt><dd>993</dd>
+          <dt>Защита</dt><dd>SSL/TLS</dd>
+          <dt>Вход</dt><dd>обычный пароль</dd>
+          <dt>Имя пользователя</dt><dd class="em"></dd>
+        </dl>
+      </section>
+      <section class="env">
+        <div class="stamp"><b>587</b><span>порт</span></div>
+        <h2>Исходящая почта</h2>
+        <p class="dir">Отправлять письма: вы → сервер</p>
+        <dl class="kv">
+          <dt>Тип</dt><dd>SMTP</dd>
+          <dt>Сервер</dt><dd><span class="nw">smail.vpkenergo.com</span><button class="cp" type="button" data-c="smail.vpkenergo.com">Копировать</button></dd>
+          <dt>Порт</dt><dd>587</dd>
+          <dt>Защита</dt><dd>STARTTLS</dd>
+          <dt>Вход</dt><dd>обычный пароль</dd>
+          <dt>Имя пользователя</dt><dd class="em"></dd>
+        </dl>
+      </section>
+    </div>
+    <p class="both">Нужны оба конверта: без входящего письма не придут, без исходящего не уйдут. Пароль в обоих один — от вашей рабочей почты.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="setup">
+    <div class="in">
+      <h2 class="sec">Где настраиваете?</h2>
+      <div class="dev" role="tablist" aria-label="Устройство">
+        <button type="button" role="tab" id="t-thunderbird" data-d="thunderbird"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="21" rx="2"/><path d="M4 37h40l-3-6H7z"/></svg><b>Компьютер: Thunderbird</b><span>Windows, Mac, Linux</span></button>
+        <button type="button" role="tab" id="t-outlook" data-d="outlook"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="21" rx="2"/><path d="M4 37h40l-3-6H7z"/><path d="M16 15h16v11H16zM16 15l8 6 8-6"/></svg><b>Компьютер: Outlook</b><span>классический, из Microsoft Office</span></button>
+        <button type="button" role="tab" id="t-iphone" data-d="iphone"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 8h6"/><circle cx="24" cy="39" r="1.2"/></svg><b>iPhone</b><span>встроенное приложение «Почта»</span></button>
+        <button type="button" role="tab" id="t-android" data-d="android"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="3"/><path d="M14 10h20M14 36h20"/><path d="M21 40h6"/></svg><b>Android</b><span>приложение Thunderbird</span></button>
+      </div>
+      <p class="intro" id="intro"></p>
+      <ol class="steps" id="steps" role="tabpanel"></ol>
+    </div>
+  </section>
+
+  <section class="band trouble" id="help">
+    <div class="in">
+      <h2 class="sec">Если не получается</h2>
+      <div class="faq">
+        <div class="q"><h3>«Не удаётся подключиться к серверу»</h3><p>Выключите VPN: он мешает телефону и компьютеру найти сервер почты. Проверьте адрес сервера: <b class="nw">smail.vpkenergo.com</b>, без пробелов, в начале именно «smail». Проверьте, что есть интернет.</p></div>
+        <div class="q"><h3>«Неверный пароль» или пароль просят снова и снова</h3><p>Имя пользователя — полный адрес вместе с <b>@vpkenergo.com</b>. Пароль вводите без пробелов, проверьте язык клавиатуры и Caps Lock. В Outlook уберите галочку «SPA».</p></div>
+        <div class="q"><h3>Окно про сертификат или «небезопасное подключение»</h3><p>Не нажимайте «Принять» наугад. Сфотографируйте окно и отправьте администратору — он подскажет, что делать.</p></div>
+        <div class="q"><h3>Письма приходят, но не уходят</h3><p>Дело в исходящей почте. Проверьте второй конверт: порт 587, защита STARTTLS, имя пользователя и пароль заполнены.</p></div>
+        <div class="q"><h3>Письма уходят, но не приходят</h3><p>Дело во входящей почте: тип IMAP, порт 993, защита SSL/TLS. Если всё верно — подождите: первый раз старые письма могут загружаться до часа.</p></div>
+        <div class="q"><h3>Старые письма пустые или открываются не целиком</h3><p>Программа ещё догружает их. Подождите и не удаляйте такие письма: удаление стирает письмо на сервере и на всех устройствах.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2 class="sec">Что важно знать</h2>
+      <div class="know">
+        <div><h3>Почта одна на всех устройствах</h3><p>Прочитали письмо на телефоне — на компьютере оно тоже прочитано. Можно подключить сразу и компьютер, и телефон.</p></div>
+        <div><h3>Удалили в одном месте — удалилось везде</h3><p>Письма хранятся на сервере. Удаление в любой программе убирает письмо отовсюду, поэтому чистить память телефона удалением писем не нужно.</p></div>
+        <div><h3>Пароль — только ваш</h3><p>Не пересылайте его в мессенджерах. Потеряли телефон — сразу сообщите администратору, чтобы сменить пароль.</p></div>
+      </div>
+      <p class="foot">Имя «Иванова Анна» и адрес ivanova@vpkenergo.com на картинках — пример. Если вписать свой адрес в самом верху, картинки покажут его. Названия кнопок в разных версиях программ могут немного отличаться.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const HOST = 'smail.vpkenergo.com';
+const DEF = 'ivanova@vpkenergo.com';
+const PW = '••••••••';
+const ids = ['thunderbird', 'outlook', 'iphone', 'android'];
+let email = DEF;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => { s = s.trim().replace(/\s+/g, ''); if (!s) return DEF; if (!s.includes('@')) s += '@vpkenergo.com'; return s; };
+const val = s => esc(String(s).replace(/\{e\}/g, email));
+
+const check = {t:'Проверьте: отправьте письмо себе', p:'Нажмите «Создать» (или «Написать»), в поле «Кому» впишите свой же адрес, в теме — «Проверка», и отправьте. Через минуту письмо должно появиться во «Входящих». Пришло — почта настроена.'};
+
+const D = {
+  thunderbird: {
+    intro: 'Thunderbird — бесплатная программа для почты. Подходит для любого компьютера: Windows, Mac или Linux.',
+    steps: [
+      {t:'Скачайте и установите Thunderbird', p:'Откройте сайт <a href="https://www.thunderbird.net/ru/">thunderbird.net/ru</a> и нажмите большую кнопку «Скачать». Запустите скачанный файл и во всех окнах нажимайте «Далее», в конце — «Готово».'},
+      {t:'Введите имя, адрес и пароль', p:'При первом запуске окно добавления почты откроется само. Если его нет: ≡ (три полоски справа вверху) → «Параметры учётной записи» → «Действия для учётной записи» → «Добавить учётную запись почты».</p><p>Имя впишите так, как его должны видеть получатели. Оставьте галочку «Запомнить пароль» и нажмите <b>«Настроить вручную»</b>.',
+        m:{k:'w', h:'Настройка учётной записи', r:[['f','Ваше полное имя','Иванова Анна'],['f','Адрес эл. почты','{e}',1],['f','Пароль',PW,1],['c','Запомнить пароль',1],['b','Настроить вручную',1]]}},
+      {t:'Заполните «Входящий сервер»', p:'Появятся поля с настройками. Программа могла что-то подставить сама — сверьте каждое поле с картинкой и исправьте, если отличается.',
+        m:{k:'w', h:'Входящий сервер', r:[['f','Протокол','IMAP',1],['f','Имя сервера',HOST,1],['f','Порт','993',1],['f','Защита соединения','SSL/TLS',1],['f','Аутентификация','Обычный пароль'],['f','Имя пользователя','{e}',1]]}},
+      {t:'Заполните «Исходящий сервер»', p:'Сервер тот же, но порт и защита другие. Через него письма уходят.',
+        m:{k:'w', h:'Исходящий сервер', r:[['f','Имя сервера',HOST,1],['f','Порт','587',1],['f','Защита соединения','STARTTLS',1],['f','Аутентификация','Обычный пароль'],['f','Имя пользователя','{e}',1]]}},
+      {t:'Нажмите «Перетестировать», потом «Готово»', p:'Программа проверит настройки. Зелёная надпись — всё верно, нажимайте «Готово». Красная — сверьте поля ещё раз или загляните в раздел «Если не получается» ниже.',
+        m:{k:'w', h:'Проверка', r:[['ok','✓ Настройки найдены'],['b','Перетестировать'],['b','Готово',1]]}},
+      check
+    ]
+  },
+  outlook: {
+    intro: 'Нужен классический Outlook — тот, что входит в Microsoft Office. Встроенные в Windows «Новый Outlook» и «Почта» для рабочей почты не берём: они пропускают письма и пароль через серверы Microsoft. Если в правом верхнем углу Outlook есть переключатель «Новый Outlook», он должен быть выключен.',
+    steps: [
+      {t:'Откройте окно добавления почты', p:'Запустите Outlook. При первом запуске окно откроется само. Иначе нажмите меню <b>«Файл»</b> и кнопку <b>«Добавить учётную запись»</b>.',
+        m:{k:'w', h:'Файл', r:[['o','Сведения'],['o','+ Добавить учётную запись',1],['o','Настройка учётных записей']]}},
+      {t:'Введите адрес и включите ручную настройку', p:'Впишите рабочий адрес. Нажмите «Дополнительные параметры» и поставьте галочку <b>«Настроить учётную запись вручную»</b>. Затем — «Подключить».',
+        m:{k:'w', h:'Outlook', r:[['f','Адрес эл. почты','{e}',1],['s','Дополнительные параметры ▾'],['c','Настроить учётную запись вручную',1],['b','Подключить',1]]}},
+      {t:'Выберите IMAP', p:'Из плиток выберите <b>IMAP</b>. Не POP: с ним письма окажутся только на одном компьютере.',
+        m:{k:'w', h:'Расширенная настройка', r:[['o','Microsoft 365'],['o','Outlook.com'],['o','Exchange'],['o','Google'],['o','POP'],['o','IMAP',1]]}},
+      {t:'Впишите оба сервера', p:'Входящая почта: сервер <span class="nw">' + HOST + '</span>, порт 993, шифрование SSL/TLS. Исходящая: тот же сервер, порт 587, шифрование STARTTLS.</p><p>Галочку «Требовать вход с помощью безопасной проверки пароля (SPA)» <b>не ставьте</b>. Нажмите «Далее».',
+        m:{k:'w', h:'Параметры учётной записи IMAP', r:[['s','Входящая почта'],['f','Сервер',HOST,1],['f','Порт','993',1],['f','Метод шифрования','SSL/TLS',1],['x','Требовать вход с SPA'],['s','Исходящая почта'],['f','Сервер',HOST,1],['f','Порт','587',1],['f','Метод шифрования','STARTTLS',1],['b','Далее']]}},
+      {t:'Введите пароль', p:'Впишите пароль от рабочей почты и нажмите «Подключить». Когда появится «Учётная запись добавлена», снимите галочку «Настроить Outlook Mobile на телефоне» и нажмите «Готово».',
+        m:{k:'w', h:'Пароль', r:[['f','Пароль',PW,1],['b','Подключить',1]]}},
+      check
+    ]
+  },
+  iphone: {
+    intro: 'Ничего скачивать не нужно: используем приложение «Почта», оно уже есть на iPhone. Если удобнее другая программа — подойдёт eM Client (<a href="https://www.emclient.com/">emclient.com</a>), данные в нём вводятся те же.',
+    steps: [
+      {t:'Откройте настройки почты', p:'<b>«Настройки»</b> (серая шестерёнка) → пролистайте вниз до <b>«Приложения»</b> → <b>«Почта»</b> → <b>«Учётные записи почты»</b> → <b>«Новая учётная запись»</b>.</p><p>На iPhone с iOS 17 и старше путь короче: «Настройки» → «Почта» → «Учётные записи».',
+        m:{k:'p', h:'Учётные записи', r:[['o','iCloud'],['o','Новая учётная запись',1]]}},
+      {t:'Выберите «Другое»', p:'В списке почтовых сервисов нажмите самый нижний пункт <b>«Другое»</b>, затем <b>«Новая учётная запись»</b>.',
+        m:{k:'p', h:'Новая учётная запись', r:[['o','iCloud'],['o','Microsoft Exchange'],['o','Google'],['o','Yahoo!'],['o','Outlook.com'],['o','Другое',1]]}},
+      {t:'Введите имя, адрес и пароль', p:'В поле «Описание» напишите «Рабочая почта» — так она будет называться в списке. Нажмите «Далее» вверху справа.',
+        m:{k:'p', h:'Новая учётная запись', r:[['f','Имя','Иванова Анна'],['f','E-mail','{e}',1],['f','Пароль',PW,1],['f','Описание','Рабочая почта'],['b','Далее',1]]}},
+      {t:'Выберите IMAP и впишите серверы', p:'Вверху нажмите <b>IMAP</b>. Оба блока — «Сервер входящей почты» и «Сервер исходящей почты» — заполните одинаково: имя узла, ваш полный адрес и пароль.</p><p>У исходящего сервера iPhone пишет «необязательно» — всё равно заполните. Нажмите «Далее».',
+        m:{k:'p', h:'Новая учётная запись', r:[['g'],['s','Сервер входящей почты'],['f','Имя узла',HOST,1],['f','Имя пользователя','{e}',1],['f','Пароль',PW],['s','Сервер исходящей почты'],['f','Имя узла',HOST,1],['f','Имя пользователя','{e}',1],['f','Пароль',PW,1]]}},
+      {t:'Сохраните', p:'iPhone проверит данные, это может занять минуту. Оставьте включённой «Почту» и нажмите <b>«Сохранить»</b>. Откройте приложение «Почта» — письма начнут загружаться.',
+        m:{k:'p', h:'IMAP', r:[['c','Почта',1],['c','Заметки',0],['b','Сохранить',1]]}},
+      {t:'Не подключается? Проверьте порты', p:'«Учётные записи почты» → «Рабочая почта» → «Учётная запись» → <b>«Дополнительно»</b>: «Использовать SSL» включено, «Порт сервера» 993.</p><p>Потом на экране «Учётная запись» нажмите строку <b>SMTP</b> → <span class="nw">' + HOST + '</span>: «Использовать SSL» включено, «Порт сервера» 587.',
+        m:{k:'p', h:'Дополнительно', r:[['s','Входящая почта'],['c','Использовать SSL',1],['f','Порт сервера','993',1],['s','Исходящая почта (SMTP)'],['c','Использовать SSL',1],['f','Порт сервера','587',1]]}},
+      check
+    ]
+  },
+  android: {
+    intro: 'Ставим бесплатное приложение Thunderbird из Google Play. Подойдёт и приложение Gmail: «Добавить аккаунт» → «Другой» → «Личный (IMAP)», данные вводятся те же.',
+    steps: [
+      {t:'Установите Thunderbird', p:'Откройте <b>Google Play</b>, в поиске наберите «Thunderbird», нажмите <b>«Установить»</b>, затем «Открыть».'},
+      {t:'Введите адрес', p:'Нажмите «Начать», впишите рабочий адрес и нажмите «Далее». Если приложение предложит выбор — выберите <b>ручную настройку</b> и тип <b>IMAP</b>. Если оно нашло настройки само — сверьте их со следующими двумя картинками.',
+        m:{k:'p', h:'Thunderbird', r:[['f','Адрес эл. почты','{e}',1],['b','Далее',1]]}},
+      {t:'Заполните входящий сервер', p:'Впишите данные как на картинке. Имя пользователя — полный адрес.',
+        m:{k:'p', h:'Входящий сервер', r:[['f','Протокол','IMAP',1],['f','Сервер',HOST,1],['f','Безопасность','SSL/TLS',1],['f','Порт','993',1],['f','Аутентификация','Обычный пароль'],['f','Имя пользователя','{e}',1],['f','Пароль',PW,1]]}},
+      {t:'Заполните исходящий сервер', p:'Сервер тот же, порт и защита другие.',
+        m:{k:'p', h:'Исходящий сервер', r:[['f','Сервер',HOST,1],['f','Безопасность','STARTTLS',1],['f','Порт','587',1],['f','Аутентификация','Обычный пароль'],['f','Имя пользователя','{e}',1],['f','Пароль',PW,1]]}},
+      {t:'Назовите почту и завершите', p:'Приложение проверит подключение. Впишите название «Рабочая почта» и своё имя для подписи, нажмите «Готово».',
+        m:{k:'p', h:'Почти готово', r:[['f','Название','Рабочая почта'],['f','Ваше имя','Иванова Анна'],['b','Готово',1]]}},
+      check
+    ]
+  }
+};
+
+function row(r) {
+  const [k, a, b, h] = r;
+  if (k === 'f') return '<div class="fld"><span>' + esc(a) + '</span><b class="' + (h ? 'hl' : '') + '">' + val(b) + '</b></div>';
+  if (k === 'c') return '<div class="chk' + (b ? ' on' : '') + '"><i></i>' + esc(a) + '</div>';
+  if (k === 'x') return '<div class="chk"><i></i>' + esc(a) + ' <em>не ставить</em></div>';
+  if (k === 'o') return '<div class="opt' + (b ? ' hl' : '') + '">' + esc(a) + '</div>';
+  if (k === 's') return '<div class="sub">' + esc(a) + '</div>';
+  if (k === 'b') return '<div class="mb' + (b ? ' hl' : '') + '">' + esc(a) + '</div>';
+  if (k === 'ok') return '<div class="okl">' + esc(a) + '</div>';
+  if (k === 'g') return '<div class="seg"><div class="hl">IMAP</div><div>POP</div></div>';
+  return '';
+}
+
+function mock(m) {
+  const bar = m.k === 'w' ? '<div class="bar"><span>' + esc(m.h) + '</span><i>–□×</i></div>' : '<div class="bar">' + esc(m.h) + '</div>';
+  return '<div class="mk' + (m.k === 'p' ? ' ph' : '') + '" aria-hidden="true">' + bar + '<div class="bd">' + m.r.map(row).join('') + '</div></div>';
+}
+
+function current() {
+  const h = location.hash.slice(1);
+  return ids.includes(h) ? h : 'thunderbird';
+}
+
+function render(anim) {
+  const id = current();
+  const d = D[id];
+  for (const b of document.querySelectorAll('.dev button')) b.setAttribute('aria-selected', b.dataset.d === id ? 'true' : 'false');
+  document.getElementById('steps').setAttribute('aria-labelledby', 't-' + id);
+  document.getElementById('intro').innerHTML = d.intro;
+  const list = document.getElementById('steps');
+  list.innerHTML = d.steps.map((s, i) =>
+    '<li class="step' + (s.m ? '' : ' nom') + (anim ? ' fade' : '') + '"><div class="num">' + (i + 1) + '</div>' +
+    '<div class="tx"><h3>' + s.t + '</h3><p>' + s.p + '</p></div>' +
+    (s.m ? '<div class="m">' + mock(s.m) + '</div>' : '') + '</li>'
+  ).join('');
+  for (const e of document.querySelectorAll('.em')) e.textContent = email;
+}
+
+const inp = document.getElementById('mail');
+try { const v = localStorage.getItem('workmail'); if (v) { inp.value = v; email = norm(v); } } catch (e) {}
+
+inp.addEventListener('input', () => {
+  email = norm(inp.value);
+  try { localStorage.setItem('workmail', inp.value.trim()); } catch (e) {}
+  render(false);
+});
+
+for (const b of document.querySelectorAll('.dev button')) {
+  b.addEventListener('click', () => {
+    if (current() === b.dataset.d) return;
+    location.hash = b.dataset.d;
+  });
+}
+window.addEventListener('hashchange', () => render(true));
+
+for (const b of document.querySelectorAll('.cp')) {
+  b.addEventListener('click', () => {
+    const t = b.dataset.c;
+    const done = txt => { b.textContent = txt; setTimeout(() => { b.textContent = 'Копировать'; }, 1600); };
+    try {
+      navigator.clipboard.writeText(t).then(() => done('Скопировано'), () => done('Выделите вручную'));
+    } catch (e) { done('Выделите вручную'); }
+  });
+}
+
+render(false);
+}
+</script>
+</body>
+</html>
